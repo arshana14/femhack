@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Editor - Resume Maker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-4 mb-5">
+        <div class="card shadow">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center sticky-top">
+                <h4 class="mb-0">Resume Details</h4>
+                <a href="dashboard.html" class="btn btn-secondary btn-sm">Cancel</a>
+            </div>
+            <div class="card-body">
+                <form id="resume-form">
+                    <input type="hidden" id="resume-id">
+
+                    <h5 class="mb-3 text-primary">Personal Information</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="resume-fullname" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" id="resume-jobtitle" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="resume-email" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" id="resume-phone" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 mt-4 text-primary">Profile Summary</h5>
+                    <div class="mb-3">
+                        <textarea id="resume-summary" class="form-control" rows="3"
+                            placeholder="Brief professional summary..."></textarea>
+                    </div>
+
+                    <h5 class="mb-3 mt-4 text-primary">Experience</h5>
+                    <div class="mb-3">
+                        <textarea id="resume-experience" class="form-control" rows="5"
+                            placeholder="• Job Title at Company (Year) - Description..."></textarea>
+                        <small class="text-muted">Use bullet points or new lines for clarity.</small>
+                    </div>
+
+                    <h5 class="mb-3 mt-4 text-primary">Education</h5>
+                    <div class="mb-3">
+                        <textarea id="resume-education" class="form-control" rows="4"
+                            placeholder="• Degree, University (Year)..."></textarea>
+                    </div>
+
+                    <h5 class="mb-3 mt-4 text-primary">Skills & Languages</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Skills (comma separated)</label>
+                            <input type="text" id="resume-skills" class="form-control" placeholder="Java, HTML, CSS...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Languages (comma separated)</label>
+                            <input type="text" id="resume-languages" class="form-control"
+                                placeholder="English, Spanish...">
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 mt-4 text-primary">Template Selection</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Choose a Design:</label>
+                        <select id="resume-template" class="form-select">
+                            <option value="modern">Modern (Clean & Professional)</option>
+                            <option value="creative">Creative (Bold Header)</option>
+                            <option value="classic">Classic (Simple Serif)</option>
+                            <option value="elegant">Elegant (Sidebar Layout)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Accent Color</label>
+                        <input type="color" id="resume-color" class="form-control form-control-color" value="#ffb6c1"
+                            title="Choose your resume color">
+                    </div>
+
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg">Save Resume</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

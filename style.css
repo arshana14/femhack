@@ -1,0 +1,435 @@
+/* Basic Resets & Utilities */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&family=Raleway:wght@300;400;700&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #ff9a9e 0%, #ff6b81 100%);
+    /* Pink Gradient */
+    --primary-color: #ff6b81;
+    /* Soft Reddish Pink */
+    --hover-color: #ff4757;
+    --bg-color: #ffe4e6;
+    /* Rose Pink (Visible) */
+    --text-color: #2f3542;
+    --card-bg: #ffffff;
+    --border-color: #ffd1dc;
+
+    --font-main: 'Poppins', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-elegant: 'Raleway', sans-serif;
+}
+
+[data-theme="dark"] {
+    --bg-color: #2f3542;
+    --text-color: #f1f2f6;
+    --card-bg: #57606f;
+    --border-color: #747d8c;
+}
+
+/* Global Background override */
+.bg-light {
+    background-color: var(--bg-color) !important;
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: var(--bg-color) !important;
+}
+
+[data-theme="dark"] .card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .text-muted {
+    color: #ced6e0 !important;
+}
+
+/* Force Resume Paper to stay white in Dark Mode */
+[data-theme="dark"] .resume-paper {
+    background-color: white !important;
+    color: #000000 !important;
+    border: 1px solid #ddd;
+}
+
+[data-theme="dark"] .resume-paper * {
+    color: inherit;
+}
+
+[data-theme="dark"] .resume-paper h1,
+[data-theme="dark"] .resume-paper h2,
+[data-theme="dark"] .resume-paper h3,
+[data-theme="dark"] .resume-paper h4,
+[data-theme="dark"] .resume-paper h5,
+[data-theme="dark"] .resume-paper h6 {
+    color: #000 !important;
+}
+
+[data-theme="dark"] .resume-paper .text-primary {
+    color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .resume-paper .bg-primary {
+    color: white !important;
+}
+
+[data-theme="dark"] .resume-paper .text-white {
+    color: white !important;
+}
+
+[data-theme="dark"] .resume-paper .text-muted {
+    color: #666 !important;
+}
+
+/* Force Dashboard Cards to stay white in Dark Mode (Mini Papers) */
+[data-theme="dark"] #resume-list .card {
+    background-color: white !important;
+    color: #2c3e50 !important;
+}
+
+[data-theme="dark"] #resume-list .card .card-title {
+    color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] #resume-list .card .text-muted {
+    color: #6c757d !important;
+}
+
+[data-theme="dark"] #resume-list .card .card-footer {
+    background-color: white !important;
+    border-top: 1px solid #dee2e6 !important;
+}
+
+/* Bootstrap Overrides for Blue Theme */
+.bg-primary {
+    background: var(--primary-gradient) !important;
+    border: none;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--hover-color) !important;
+    border-color: var(--hover-color) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color) !important;
+    color: white !important;
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+.btn-info {
+    background-color: #ffb6c1 !important;
+    /* Standard Light Pink */
+    border-color: #ffb6c1 !important;
+    color: white !important;
+}
+
+.btn-info:hover {
+    background-color: #ff9a9e !important;
+    /* Slightly Darker on Hover */
+    border-color: #ff9a9e !important;
+}
+
+/* Form Styles */
+.form-control,
+.form-select {
+    border: 2px solid var(--border-color);
+    /* Pink Border */
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: #fff5f7;
+    /* Very Light Pink Background */
+    color: var(--text-color);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(15, 44, 89, 0.1);
+    /* Using Primary Color with opacity */
+    background-color: white;
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+#resume-form h5 {
+    background: var(--bg-color);
+    padding: 10px 15px;
+    border-left: 5px solid var(--primary-color);
+    border-radius: 4px;
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+/* Dark Mode Form Overrides */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #2f3542;
+    border-color: #57606f;
+    color: white;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    border-color: var(--primary-color);
+    background-color: #1e272e;
+}
+
+[data-theme="dark"] .form-label {
+    color: #dfe4ea;
+}
+
+[data-theme="dark"] #resume-form h5 {
+    background: #57606f;
+    color: #fff !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: white !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    background-color: #fff5f7;
+    /* Very Light Pink for Cards */
+}
+
+
+#dark-mode-btn {
+    background-color: #fff0f3 !important;
+    /* Light Pink */
+    border-color: #fff0f3 !important;
+    color: var(--primary-color) !important;
+    /* Darker Pink Text */
+}
+
+#dark-mode-btn:hover {
+    background-color: white !important;
+    color: var(--hover-color) !important;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-main);
+}
+
+/* Resume Paper Effect */
+.resume-paper {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 0;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    background: #fff0f3;
+    /* Resume Paper Light Pink */
+}
+
+/* --- Templates CSS --- */
+
+/* Modern Template */
+.template-modern {
+    font-family: var(--font-main);
+}
+
+.template-modern .modern-header {
+    /* Color handled via inline style now */
+}
+
+/* Creative Template */
+.template-creative {
+    font-family: var(--font-main);
+}
+
+.template-creative h1 {
+    letter-spacing: -1px;
+}
+
+/* Classic Template */
+.template-classic {
+    font-family: var(--font-serif);
+}
+
+.template-classic h1 {
+    letter-spacing: 2px;
+    color: var(--resume-color) !important;
+}
+
+.template-classic h5 {
+    color: var(--resume-color) !important;
+    border-color: var(--resume-color) !important;
+}
+
+/* Elegant Template */
+.template-elegant {
+    font-family: var(--font-elegant);
+}
+
+.template-elegant .min-vh-100 {
+    min-height: 297mm !important;
+    background-color: var(--resume-color) !important;
+}
+
+.text-light-50 {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #resume-preview-content,
+    #resume-preview-content * {
+        visibility: visible;
+    }
+
+    #resume-preview-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        box-shadow: none !important;
+    }
+
+    .d-print-none {
+        display: none !important;
+    }
+
+    /* Ensure background colors print */
+    .bg-primary {
+        background-color: #0d6efd !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .bg-dark {
+        background-color: #212529 !important;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* --- Auth Pages Styling --- */
+.auth-body {
+    /* Background removed as requested */
+}
+
+.auth-body .card {
+    border: none;
+    border-top: 5px solid var(--primary-color) !important;
+    /* Added Color Accent */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+    border-radius: 15px;
+    background: #e9ecef;
+    /* Distinct Light Gray */
+    backdrop-filter: none;
+}
+
+.auth-body h2 {
+    color: var(--primary-color);
+}
+
+.auth-body a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.auth-body a:hover {
+    color: var(--hover-color);
+    text-decoration: underline;
+}
+
+/* Dark Mode Auth Overrides */
+[data-theme="dark"] .auth-body .card {
+    background: rgba(30, 39, 46, 0.95);
+    color: white;
+    border-top: 5px solid var(--primary-color) !important;
+}
+
+[data-theme="dark"] .auth-body h2 {
+    color: #fff !important;
+}
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 768px) {
+
+    /* Global Adjustments */
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Dashboard: Ensure cards have space */
+    #resume-list .col-md-6 {
+        margin-bottom: 20px;
+    }
+
+    /* Preview Page: Fit Resume to Screen */
+    .resume-paper {
+        width: 100% !important;
+        /* Override fixed 210mm */
+        min-height: auto !important;
+        margin-bottom: 20px;
+        border-radius: 0;
+    }
+
+    /* Reduce Padding inside Resume on Mobile (Override Bootstrap p-5) */
+    .resume-paper .p-5 {
+        padding: 1.5rem !important;
+        /* p-3 equivalent */
+    }
+
+    /* Adjust font sizes for mobile resume */
+    .resume-paper h1.display-4 {
+        font-size: 2rem;
+    }
+
+    .resume-paper h1 {
+        font-size: 1.75rem;
+    }
+
+    /* Buttons: Stack them */
+    .d-flex.justify-content-between.mb-4 {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .d-flex.justify-content-between.mb-4>div {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
